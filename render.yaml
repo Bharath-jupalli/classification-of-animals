@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: classification-of-animals-inference
+    env: python
+    buildCommand: pip install -r requirements-inference.txt
+    startCommand: gunicorn inference_api:app --workers 1 --threads 2 --timeout 120
+    envVars:
+      - key: MODEL_URL
+        sync: false
+      - key: CLASS_NAMES_URL
+        sync: false
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.70"
